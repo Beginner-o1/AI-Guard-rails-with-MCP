@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guarded MCP Agent — Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🛡️ Guarded MCP Agent</h1>
+      <div id="conn" class="pill pill-off">connecting…</div>
+    </header>
+
+    <main>
+      <!-- Left: chat with the agent -->
+      <section class="card chat-card">
+        <h2>Agent Chat</h2>
+        <div id="messages" class="messages"></div>
+        <form id="chat-form">
+          <input id="chat-input" placeholder="Ask the agent to use a tool… e.g. create a note &quot;Buy milk&quot;" autocomplete="off" />
+          <button type="submit">Send</button>
+        </form>
+        <div id="usage" class="usage"></div>
+      </section>
+
+      <!-- Middle: guardrails + approvals -->
+      <section class="card">
+        <h2>Guardrail Rules</h2>
+        <form id="rule-form" class="rule-form">
+          <div class="row">
+            <select id="rule-type">
+              <option value="block">Block tool</option>
+              <option value="approval">Require approval</option>
+              <option value="validation">Input validation</option>
+            </select>
+            <select id="rule-tool"><option value="*">* (all tools)</option></select>
+          </div>
+          <div id="validation-fields" class="row hidden">
+            <input id="rule-arg" placeholder="argument (e.g. path)" />
+            <select id="rule-op">
+              <option value="contains">contains</option>
+              <option value="not_contains">not contains</option>
+              <option value="starts_with">starts with</option>
+              <option value="not_starts_with">not starts with</option>
+              <option value="matches">matches regex</option>
+              <option value="not_matches">not matches regex</option>
+              <option value="max_length">max length</option>
+            </select>
+            <input id="rule-value" placeholder="value" />
+          </div>
+          <input id="rule-desc" placeholder="description (shown when the rule fires)" />
+          <button type="submit">Add rule</button>
+        </form>
+        <ul id="rules" class="list"></ul>
+
+        <h2>Pending Approvals</h2>
+        <ul id="approvals" class="list">
+          <li class="empty">No pending approvals.</li>
+        </ul>
+      </section>
+
+      <!-- Right: discovered tools + live log -->
+      <section class="card">
+        <h2>Discovered Tools <span id="tool-count" class="muted"></span></h2>
+        <ul id="tools" class="list"></ul>
+
+        <h2>Activity Log</h2>
+        <div id="log" class="log"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

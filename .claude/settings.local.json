@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(git --version)",
+      "Bash(curl -s -X POST http://localhost:3000/api/chat -H \"Content-Type: application/json\" -d \"{\\\\\"message\\\\\":\\\\\"create a note \\\\\\\\\\\\\"Buy milk\\\\\\\\\\\\\"\\\\\"}\")",
+      "Bash(curl -s -X POST http://localhost:3000/api/chat -H \"Content-Type: application/json\" -d \"{\\\\\"message\\\\\":\\\\\"list notes\\\\\"}\")",
+      "Bash(curl -s -X POST http://localhost:3000/api/policies -H \"Content-Type: application/json\" -d \"{\\\\\"type\\\\\":\\\\\"block\\\\\",\\\\\"tool\\\\\":\\\\\"everything__echo\\\\\",\\\\\"enabled\\\\\":true,\\\\\"description\\\\\":\\\\\"echo is blocked for the demo\\\\\"}\")",
+      "Bash(python -c \"import sys,json;print\\(json.load\\(sys.stdin\\)['type'],'rule created'\\)\")",
+      "Bash(curl -s -X POST http://localhost:3000/api/chat -H \"Content-Type: application/json\" -d \"{\\\\\"message\\\\\":\\\\\"echo \\\\\\\\\\\\\"hello world\\\\\\\\\\\\\"\\\\\"}\")",
+      "Bash(curl -s -X POST http://localhost:3000/api/policies -H \"Content-Type: application/json\" -d \"{\\\\\"type\\\\\":\\\\\"validation\\\\\",\\\\\"tool\\\\\":\\\\\"notes__create_note\\\\\",\\\\\"enabled\\\\\":true,\\\\\"argument\\\\\":\\\\\"title\\\\\",\\\\\"operator\\\\\":\\\\\"contains\\\\\",\\\\\"value\\\\\":\\\\\"secret\\\\\",\\\\\"description\\\\\":\\\\\"Notes may not contain the word secret\\\\\"}\")",
+      "Bash(curl -s -X POST http://localhost:3000/api/chat -H \"Content-Type: application/json\" -d \"{\\\\\"message\\\\\":\\\\\"create a note \\\\\\\\\\\\\"secret plan\\\\\\\\\\\\\"\\\\\"}\")",
+      "Bash(claude --version)",
+      "Bash(claude -p --output-format json --allowedTools \"\")",
+      "Bash(grep -q \"Dashboard\" \"C:/Users/Admin/AppData/Local/Temp/claude/C--Users-Admin-Desktop-Roque-Project-2/5c32107b-0eef-4ac8-b414-67c44d06ecfe/tasks/bnygifamv.output\")",
+      "Bash(break)",
+      "Bash(curl -s http://localhost:3000/api/conversations/f2c48cb2-877c-4afa-881b-0796ca202046)",
+      "Bash(python -c ' *)",
+      "Bash(curl -s -o /dev/null -w \"del echo-block: %{http_code}\\\\n\" -X DELETE http://localhost:3000/api/policies/872461af-849c-44e3-ba94-63ed8dee7d3c)",
+      "Bash(curl -s -o /dev/null -w \"del secret-validation: %{http_code}\\\\n\" -X DELETE http://localhost:3000/api/policies/c80c7314-4562-4327-b89e-201d2690e624)",
+      "Bash(curl -s http://localhost:3000/api/policies)",
+      "Bash(python -c \"import sys,json; [print\\(r['type'],'|',r['tool']\\) for r in json.load\\(sys.stdin\\)]\")"
+    ]
+  }
+}

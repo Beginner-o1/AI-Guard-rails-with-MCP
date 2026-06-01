@@ -1,0 +1,21 @@
+{
+  "_comment": "List of MCP servers the agent connects to. The agent discovers TOOLS from each server at runtime via the MCP 'tools/list' call — no tool names are hardcoded anywhere. Add a server here and its tools appear automatically. 'enabled:false' or a server that fails to start is skipped gracefully (the agent keeps running with whatever connected).",
+  "servers": [
+    {
+      "name": "notes",
+      "description": "Custom MCP server: a mini notes database (CRUD).",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["tsx", "mcp-servers/custom/server.ts"],
+      "enabled": true
+    },
+    {
+      "name": "everything",
+      "description": "Official reference MCP server (existing, not written by us). Exposes echo/add/longRunningOperation/etc. Downloaded on first run via npx.",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-everything"],
+      "enabled": true
+    }
+  ]
+}
